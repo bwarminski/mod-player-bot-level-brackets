@@ -662,8 +662,7 @@ static void AdjustBotToRange(Player* bot, int targetRangeIndex, const LevelRange
         newLevel = GetRandomLevelInRange(range);
     }
 
-    PlayerbotFactory newFactory(bot, newLevel);
-    newFactory.Randomize(false);
+    sRandomPlayerbotMgr->ApplyBracketLevelReset(bot, newLevel);
 
     // Force reset talents if equipment persistence is enabled and bot rolled to max level
     // This is to fix an issue with Playerbots and how Randomization works with Equipment Persistence
